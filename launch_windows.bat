@@ -1,31 +1,49 @@
 @echo off
 setlocal
 
-title ELRS LoRa Detector GUI
-
-set "SCRIPT_DIR=%~dp0"
+set "BASE=%USERPROFILE%\Downloads"
 set "PYTHON_EXE=%USERPROFILE%\radioconda\python.exe"
-set "SCRIPT_FILE=%SCRIPT_DIR%elrs_lora_detector_gui_v4_2_2.py"
-set "OUT_DIR=%SCRIPT_DIR%elrs_captures"
+set "SCRIPT=%~dp0elrs_lora_detector_gui_v5_4_2.py"
+set "CONFIRM_SCRIPT=%~dp0lora_auto_confirm_v2.py"
+set "OUTDIR=%~dp0elrs_captures"
+
+title ELRS LoRa Detector v5.4.2
 
 if not exist "%PYTHON_EXE%" (
-    echo [ERROR] РќРµ РЅР°Р№РґРµРЅ Python Radioconda:
+    echo [ERROR] Не найден Python Radioconda:
     echo %PYTHON_EXE%
+    pause
+    exit /b 1
+)
+
+if not exist "%SCRIPT%" (
+    echo [ERROR] Не найден файл:
+    echo %SCRIPT%
+    pause
+    exit /b 1
+)
+
+if not exist "%CONFIRM_SCRIPT%" (
+    echo [ERROR] Не найден helper-скрипт подтверждения:
+    echo %CONFIRM_SCRIPT%
+    pause
+    exit /b 1
+)
+
+if not exist "%OUTDIR%" (
+    mkdir "%OUTDIR%"
+)
+
+cd /d "%~dp0"
+
+"%PYTHON_EXE%" "%SCRIPT%" --out-dir "%OUTDIR%" --save-preamble-only --preamble-symbols 6 --confirm-script "%CONFIRM_SCRIPT%"
+
+if errorlevel 1 (
     echo.
-    echo РЈСЃС‚Р°РЅРѕРІРёС‚Рµ Radioconda РёР»Рё РїРѕРїСЂР°РІСЊС‚Рµ РїСѓС‚СЊ РІ launch_windows.bat
+    echo [ERROR] Программа завершилась с ошибкой.
     pause
     exit /b 1
 )
 
-if not exist "%SCRIPT_FILE%" (
-    echo [ERROR] РќРµ РЅР°Р№РґРµРЅ РѕСЃРЅРѕРІРЅРѕР№ СЃРєСЂРёРїС‚:
-    echo %SCRIPT_FILE%
-    pause
-    exit /b 1
-)
-
-if not exist "%OUT_DIR%" mkdir "%OUT_DIR%"
-cd /d "%SCRIPT_DIR%"
-
-start "ELRS Detector GUI" "%PYTHON_EXE%" "%SCRIPT_FILE%" --preset fcc915 --gain 35 --rate 2e6 --out-dir "%OUT_DIR%" --save-preamble-only --preamble-symbols 6
+endlocal
 exit /b 0

@@ -2,9 +2,9 @@ name: elrs-lora-detector
 channels:
   - conda-forge
 dependencies:
-  - python>=3.10
-  - numpy
-  - pyqt
+  - python=3.11
   - gnuradio
   - gnuradio-osmosdr
   - inspectrum
+  - numpy
+  - pyqt

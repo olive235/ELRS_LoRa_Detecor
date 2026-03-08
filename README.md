@@ -1,132 +1,44 @@
-# ELRS LoRa Detector GUI for GNU Radio + RTL-SDR V3
+# ELRS LoRa Detector GUI v5.4.2
 
-Графический детектор LoRa/ELRS-подобных преамбул для **GNU Radio** и **RTL-SDR Blog V3**.
+GNU Radio GUI-приложение для поиска ELRS/LoRa-подобных сигналов с поддержкой:
+- RTL-SDR V3 Pro
+- PlutoSDR
+- записи IQ-фрагментов
+- записи отдельной преамбулы
+- CSV/TXT/JSON метаданных
+- автоматического подтверждения LoRa вторым этапом анализа
+- всплывающих баннеров подтверждения
+- счётчиков всех и подтверждённых срабатываний
+- выбора папки сохранения прямо из GUI
 
-Проект ориентирован на Windows + Radioconda и умеет:
-- сканировать диапазоны и пресеты (включая `fcc915`)
-- показывать **спектр** и **водопад**
-- вести **CSV-лог детекций**
-- сохранять IQ-фрагменты событий
-- отдельно сохранять **только преамбулу** в `.cfile`
-- по желанию сохранять преамбулу в `.wav`
-- создавать `.txt` и `.json` метафайлы
-- открывать последнюю преамбулу в **Inspectrum**
+## Что нового в v5.4.2
 
-## Что это такое
+По сравнению с предыдущей собранной версией:
+- добавлен счётчик **Истинных** срабатываний рядом с общим числом
+- добавлена кнопка **Выбрать папку сохранения**
+- выбранная папка сразу применяется к IQ, CSV, TXT/JSON и папке `preambles`
+- обновлён BAT-файл запуска под `v5.4.2`
 
-Это **детектор присутствия LoRa/ELRS-подобных сигналов**, а не полный декодер ELRS.
-RTL-SDR V3 не может одновременно наблюдать весь широкий диапазон 900–1050 МГц, поэтому здесь используется **сканирование (sweep)** по частотным окнам.
+## Основные файлы
 
-## Структура репозитория
+- `elrs_lora_detector_gui_v5_4_2.py` — основной GUI-скрипт
+- `lora_auto_confirm_v2.py` — helper-скрипт второй проверки LoRa
+- `launch_windows.bat` — запуск в Windows / Radioconda
 
-```text
-.
-├── elrs_lora_detector_gui_v4_2_2.py   # основной GUI-скрипт
-├── launch_windows.bat                 # запуск из папки репозитория
-├── install_radioconda_packages.bat    # установка пакетов через conda-forge
-├── environment.yml                    # пример окружения conda
-├── requirements.txt                   # python-зависимости/подсказки
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
-## Требования
-
-- Windows 10/11
-- Radioconda или другой conda-дистрибутив с GNU Radio
-- RTL-SDR Blog V3 / совместимый RTL2832U
-- Установленные пакеты:
-  - `gnuradio`
-  - `gnuradio-osmosdr`
-  - `inspectrum`
-  - `numpy`
-  - `pyqt`
-
-## Быстрый старт
-
-### 1. Установите пакеты в Radioconda
-
-Откройте **Radioconda Prompt** или PowerShell и выполните:
+## Быстрый запуск
 
 ```powershell
-conda install -c conda-forge gnuradio gnuradio-osmosdr inspectrum numpy pyqt
+cd $env:USERPROFILE\Downloads
+& "C:\Users\pryde\radioconda\python.exe" .\elrs_lora_detector_gui_v5_4_2.py --save-preamble-only --preamble-symbols 6 --confirm-script .\lora_auto_confirm_v2.py
 ```
 
-### 2. Клонируйте репозиторий или распакуйте архив
+## Загрузка на GitHub
 
-```powershell
-git clone https://github.com/<your-name>/elrs-lora-detector-gui.git
-cd elrs-lora-detector-gui
-```
+1. Создайте новый репозиторий на GitHub или откройте существующий.
+2. Загрузите содержимое этой папки через **Add file → Upload files**.
+3. Для обновления версии используйте commit message вроде `Update to v5.4.2`.
+4. При желании создайте GitHub Release с тегом `v5.4.2`.
 
-### 3. Запуск
+## Замечание
 
-Запуск через BAT-файл:
-
-```powershell
-.\launch_windows.bat
-```
-
-Или напрямую через Python:
-
-```powershell
-python .\elrs_lora_detector_gui_v4_2_2.py --preset fcc915 --gain 35 --rate 2e6 --out-dir .\elrs_captures --save-preamble-only --preamble-symbols 6
-```
-
-## Рекомендуемые параметры
-
-Базовый вариант:
-
-```powershell
-python .\elrs_lora_detector_gui_v4_2_2.py --preset fcc915 --gain 35 --rate 2e6 --out-dir .\elrs_captures --save-preamble-only --preamble-symbols 6
-```
-
-Полезные параметры:
-- `--preset fcc915` — удобный старт для 902–928 МГц
-- `--gain 35` — типичное рабочее значение для RTL-SDR
-- `--rate 2e6` — устойчивый sample rate для RTL-SDR V3
-- `--save-preamble-only` — сохранять отдельный файл только с преамбулой
-- `--preamble-symbols 4|6|8` — длина сохраняемой преамбулы
-- `--out-dir .\elrs_captures` — папка с записями
-
-## Что сохраняется при срабатывании
-
-В папке `elrs_captures` создаются:
-- `detections.csv`
-- IQ-файлы событий `*.cfile`
-- метафайлы `*.txt` и `*.json`
-- если включено — отдельные preamble-only файлы:
-  - `*_preamble.cfile`
-  - `*_preamble.wav`
-  - `*_preamble.txt`
-  - `*_preamble.json`
-
-## GitHub: как залить
-
-### Вариант через сайт GitHub
-
-1. Создайте новый пустой репозиторий.
-2. Загрузите все файлы из этой папки.
-3. Убедитесь, что `README.md` отображается на главной странице репозитория.
-
-### Вариант через Git
-
-```powershell
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/<your-name>/elrs-lora-detector-gui.git
-git push -u origin main
-```
-
-## Ограничения
-
-- Это **детектор**, а не гарантированный декодер пакетов ELRS.
-- Из-за ограничений полосы RTL-SDR применяется sweep, поэтому часть hopping-событий может быть пропущена.
-- Для лучшей вероятности обнаружения используйте узкие пресеты/диапазоны вместо полного wideband sweep.
-
-## Лицензия
-
-MIT. См. файл `LICENSE`.
+Подтверждение LoRa во второй стадии сейчас выполнено через helper-скрипт и более строгую эвристику. Это подготовленный каркас для дальнейшей интеграции `gr-lora_sdr`.
