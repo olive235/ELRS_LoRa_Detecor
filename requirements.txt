@@ -1,0 +1,6 @@
+numpy
+PyQt5
+# Install these with conda / Radioconda rather than pip:
+# gnuradio
+# gnuradio-osmosdr
+# inspectrum

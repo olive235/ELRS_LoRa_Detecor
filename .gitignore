@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.tmp
+*.log
+
+# GNU Radio / generated outputs
+elrs_captures/
+*.cfile
+*.cf32
+*.wav
+*.csv
+*.json
+*.txt
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Conda / envs
+.env
+.venv/
+env/
+
+# Archives
+*.zip
