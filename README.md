@@ -32,13 +32,3 @@ cd $env:USERPROFILE\Downloads
 & "C:\Users\pryde\radioconda\python.exe" .\elrs_lora_detector_gui_v5_4_2.py --save-preamble-only --preamble-symbols 6 --confirm-script .\lora_auto_confirm_v2.py
 ```
 
-## Загрузка на GitHub
-
-1. Создайте новый репозиторий на GitHub или откройте существующий.
-2. Загрузите содержимое этой папки через **Add file → Upload files**.
-3. Для обновления версии используйте commit message вроде `Update to v5.4.2`.
-4. При желании создайте GitHub Release с тегом `v5.4.2`.
-
-## Замечание
-
-Подтверждение LoRa во второй стадии сейчас выполнено через helper-скрипт и более строгую эвристику. Это подготовленный каркас для дальнейшей интеграции `gr-lora_sdr`.
